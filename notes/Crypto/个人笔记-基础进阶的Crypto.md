@@ -1,5 +1,7 @@
 # RSA
 
+
+
 ## 经典RSA
 
 ### 例题1
@@ -440,3 +442,138 @@ from Crypto.Util.number import *
 print(long_to_bytes(int(pow(enc,inverse(e,(p-1)*(q-1)),N))))
 ```
 
+
+
+# 哈希长度拓展攻击
+
+
+
+## 教程
+
+```
+https://www.cnblogs.com/pcat/p/5478509.html
+```
+
+
+
+# 逐位异或
+
+
+
+## 适用
+
+```python
+encode[i] = input[i] ^ key[i % len(key)]
+```
+
+
+
+## 模板
+
+```python
+key = b"hJPjxwdQ"
+enc = bytes([
+    0x0E, 0x26, 0x31, 0x0D, 0x03, 0x35, 0x01, 0x63,
+    0x1D, 0x1B, 0x33, 0x5A, 0x41, 0x4F, 0x26, 0x3B,
+    0x29, 0x0E, 0x3C, 0x3E, 0x0D, 0x14, 0x13, 0x02,
+    0x18, 0x3E, 0x11, 0x08, 0x13, 0x4E, 0x29, 0x3A,
+    0x5F, 0x3D, 0x3B, 0x1D, 0x41, 0x11, 0x55, 0x08,
+    0x5B, 0x21, 0x19, 0x3F, 0x4C, 0x20, 0x27, 0x28,
+    0x05, 0x06, 0x62, 0x3E, 0x13, 0x13, 0x16, 0x18,
+    0x2E, 0x06, 0x2A, 0x3C, 0x1C, 0x07, 0x31, 0x08,
+    0x31, 0x79, 0x64, 0x3A, 0x0A, 0x0A
+])
+
+flag = bytes([enc[i] ^ key[i % len(key)] for i in range(len(enc))])
+print("flag:", flag.decode("ascii"))
+```
+
+
+
+# RC4
+
+
+
+## 例题
+
+
+
+### 例题1
+
+```python
+import base64
+
+def ksa(key = None):
+    '''RC4 Key-Scheduling Algorithm'''
+    S = list(range(256))
+    j = 0
+    for i in range(256):
+        j = j + S[i] + key[i % len(key)] & 255
+        S[i], S[j] = S[j], S[i]
+    return S
+
+def rc4(key = None, data = None):
+    '''RC4 Pseudo-Random Generation Algorithm'''
+    S = ksa(key)
+    i = 0
+    j = 0
+    out = bytearray()
+    for b in data:
+        i = i + 1 & 255
+        j = j + S[i] & 255
+        S[i], S[j] = S[j], S[i]
+        out.append(b ^ S[S[i] + S[j] & 255])
+    return bytes(out)
+
+KEY = base64.b64decode('UHlJbnN0NGxsZXI=')
+CIPHER = bytes.fromhex('0175ce74d2e9ceb08f163d6cafa3c07971cdeac94e73886ef3cc0fd33dd24bd03edba13e9dfafdcee1ed68')
+
+def main():
+Unsupported opcode: PUSH_EXC_INFO (105)
+    print('==============================================')
+    print('  PyVault v4.0 - your secrets are safe with us')
+    print('==============================================')
+    print('The vault key is lost, but the lock still works.')
+    user = input('password> ').strip()
+    if rc4(KEY, user.encode()) == CIPHER:
+        print('[+] Access granted. The password IS the flag.')
+        return None
+    print('[-] Access denied.')
+    return None
+# WARNING: Decompyle incomplete
+
+if __name__ == '__main__':
+    main()
+    return None
+```
+
+```python
+import base64
+
+def ksa(key):
+    S = list(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + S[i] + key[i % len(key)]) & 255
+        S[i], S[j] = S[j], S[i]
+    return S
+
+def rc4(key, data):
+    S = ksa(key)
+    i = 0
+    j = 0
+    out = bytearray()
+    for b in data:
+        i = (i + 1) & 255
+        j = (j + S[i]) & 255
+        S[i], S[j] = S[j], S[i]
+        k = S[(S[i] + S[j]) & 255]
+        out.append(b ^ k)
+    return bytes(out)
+
+KEY = base64.b64decode('UHlJbnN0NGxsZXI=')
+CIPHER = bytes.fromhex('0175ce74d2e9ceb08f163d6cafa3c07971cdeac94e73886ef3cc0fd33dd24bd03edba13e9dfafdcee1ed68')
+
+plain = rc4(KEY, CIPHER)
+print("flag:", plain.decode())
+```

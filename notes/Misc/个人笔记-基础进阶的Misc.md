@@ -22,3 +22,51 @@ openssl pkcs12 -in DESKTOP-KG7H8ET.pfx -noenc -out full.pem -passin pass:ChangeM
 openssl pkcs12 -in DESKTOP-KG7H8ET.pfx -info -noout -passin pass:ChangeMe
 ```
 
+
+
+# EzStego隐写
+
+
+
+## 教程
+
+```html
+https://blog.csdn.net/weixin_29322855/article/details/165263771
+```
+
+
+
+## 解隐
+
+
+
+### 1. CyberChef
+
+上传 flag.gif，然后调用工具库
+
+```shell
+1. [Take bytes] [Start:13] [Length:768]
+2. [To Binary] [Delimiter:Space] [Byte Length:8]
+3. [Find / Replace] [Find:[01]{7}([01])] [Replace:$1] [勾选:Global match] [勾选:Multiline matching]
+4. [From Binary] [Delimiter:Space] [Byte Length:8]
+```
+
+
+
+# 爆破压缩包密码
+
+
+
+## Zip
+
+
+
+### 模板
+
+```shell
+zip2john flag.zip > flag.hash
+```
+
+```shell
+john --mask=Q?a?d?d?d?d?aR flag.hash
+```

